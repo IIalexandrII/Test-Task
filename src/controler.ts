@@ -174,7 +174,7 @@ async function blockUsrer(req: Request<{}, {}, {}, IGetBlockUserQuery>, res: Res
       const user = await User.findByPk(requestedId);
       user!.IsBlocked = req.query.isBlock;
       await user?.save();
-      res.status(200).json({msg:`user ${requestedId} has been blocked`});
+      res.status(200).json({msg:`user ${requestedId} block status has been changed to ${req.query.isBlock}`});
       return
    }
    if (currentUser!.Role){
@@ -182,7 +182,7 @@ async function blockUsrer(req: Request<{}, {}, {}, IGetBlockUserQuery>, res: Res
       if(!user){ res.status(400).json({errorMsg: "User not found"}); return; }
       user.IsBlocked = req.query.isBlock;
       await user?.save();
-      res.status(200).json({msg:`user ${requestedId} has been blocked`});
+      res.status(200).json({msg:`user ${requestedId} block status has been changed to ${req.query.isBlock}`});
       return
    }
    res.status(403).json({errorMsg: "Access denied"});

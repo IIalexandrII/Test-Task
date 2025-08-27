@@ -92,6 +92,6 @@
 **GET** `/user/blockuser?id=5&isBlock=true`
 ```json
 {
-  "msg": "user 5 has been blocked"
+  "msg": "user 5 block status has been changed to true"
 }
 ```
